@@ -389,6 +389,29 @@ fn unpair_revokes_the_token() {
 }
 
 #[test]
+fn revoking_a_device_ends_its_waiting_request() {
+    let app = Fixture::new("revoke-waiting");
+    let revoked = app.token();
+    let kept = app.token();
+    let id = app.devices.lock().unwrap().list()[0].id.clone();
+    std::thread::scope(|scope| {
+        let started = Instant::now();
+        let revoked_wait = scope.spawn(|| app.get("/api/v1/room?after=1", &revoked));
+        let kept_wait = scope.spawn(|| app.get("/api/v1/room?after=1", &kept));
+        std::thread::sleep(Duration::from_millis(100));
+        // PC の設定画面から解除したときと同じ
+        app.devices.lock().unwrap().revoke(&id).unwrap();
+        let reply = revoked_wait.join().unwrap();
+        assert_eq!(reply.status, 401);
+        assert!(reply.head.contains("www-authenticate: bearer"));
+        assert!(started.elapsed() < Duration::from_millis(400));
+        // ほかの端末の解除では終わらず、待ち時間の後に 204 を返す
+        assert_eq!(kept_wait.join().unwrap().status, 204);
+        assert!(started.elapsed() >= Duration::from_millis(450));
+    });
+}
+
+#[test]
 fn stopping_ends_waiting_requests() {
     let app = Fixture::new("stop");
     let token = app.token();

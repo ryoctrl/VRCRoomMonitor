@@ -8,6 +8,7 @@ use serde::{Deserialize, Serialize};
 use std::io;
 use std::path::{Path, PathBuf};
 use subtle::ConstantTimeEq;
+use tokio::sync::watch;
 
 /// スマホが端末名を送らなかったときの名前
 pub const DEFAULT_NAME: &str = "スマホ";
@@ -71,6 +72,8 @@ struct StoredFile {
 pub struct DeviceStore {
     path: PathBuf,
     devices: Vec<StoredDevice>,
+    /// 登録を解除するたびに進める。変化を待っている要求は、これを見て自分の登録を確かめ直す
+    revoked: watch::Sender<u64>,
 }
 
 impl DeviceStore {
@@ -87,6 +90,7 @@ impl DeviceStore {
         Self {
             path: path.to_path_buf(),
             devices,
+            revoked: watch::channel(0).0,
         }
     }
 
@@ -126,8 +130,21 @@ impl DeviceStore {
         if self.devices.len() == before {
             return Ok(false);
         }
-        self.save()?;
+        // 保存に失敗しても、この時点で合言葉は使えないので知らせる
+        let saved = self.save();
+        self.revoked.send_modify(|count| *count += 1);
+        saved?;
         Ok(true)
+    }
+
+    /// その端末が登録されていれば true。
+    pub fn contains(&self, id: &str) -> bool {
+        self.devices.iter().any(|device| device.id == id)
+    }
+
+    /// 登録の解除を待つための受け口。どの端末の解除でも知らせるので、受け取ったら [`Self::contains`] で確かめる。
+    pub fn revocations(&self) -> watch::Receiver<u64> {
+        self.revoked.subscribe()
     }
 
     /// 合言葉とアカウントの組が登録済みの端末のものなら、その端末を返す。
@@ -244,6 +261,22 @@ mod tests {
         assert!(!store.revoke(&device.id).unwrap());
         assert!(store.authenticate(&token, LOGIN, 2_000).is_none());
         assert!(DeviceStore::load(&path).list().is_empty());
+        cleanup(&path);
+    }
+
+    #[test]
+    fn revoking_notifies_those_waiting() {
+        let path = temp_path("notify");
+        let mut store = DeviceStore::load(&path);
+        let (device, _) = store.create("iPhone", LOGIN, 1_000).unwrap();
+        assert!(store.contains(&device.id));
+        let mut revocations = store.revocations();
+        assert!(!store.revoke("unknown").unwrap());
+        assert!(!revocations.has_changed().unwrap());
+        assert!(store.revoke(&device.id).unwrap());
+        assert!(revocations.has_changed().unwrap());
+        revocations.mark_unchanged();
+        assert!(!store.contains(&device.id));
         cleanup(&path);
     }
 
