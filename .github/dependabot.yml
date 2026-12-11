@@ -11,6 +11,13 @@ updates:
     groups:
       rust:
         patterns: ["*"]
+  - package-ecosystem: gomod
+    directory: /sidecar/tsnet
+    schedule:
+      interval: monthly
+    groups:
+      sidecar:
+        patterns: ["*"]
   - package-ecosystem: npm
     directory: /
     schedule:

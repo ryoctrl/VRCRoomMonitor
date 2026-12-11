@@ -14,8 +14,8 @@ VRChat Inc. の公式ツールではなく、同社とは関係ありません�
 | ファイル | 内容 |
 |---|---|
 | `VRChatRoomMonitor-<版>-setup.exe` | インストーラ（おすすめ）。アプリの中から更新でき、WebView2 ランタイムが無い PC では自動で導入する |
-| `VRChatRoomMonitor.exe` | そのまま実行できる exe。更新は配布ページから手動で行う |
-| `VRChatRoomMonitor-<版>-windows-x64.zip` | exe、説明書、ライセンス文書 |
+| `VRChatRoomMonitor.exe` | そのまま実行できる exe。更新は配布ページから手動で行う。スマホから見る機能は使えない |
+| `VRChatRoomMonitor-<版>-windows-x64.zip` | exe、Tailscale の補助プログラム、説明書、ライセンス文書 |
 
 電子署名の無いアプリのため、初回は「Windows によって PC が保護されました」と表示されることがあります。その場合は「詳細情報」→「実行」を押してください。
 
@@ -32,6 +32,7 @@ VRChat Inc. の公式ツールではなく、同社とは関係ありません�
 - ウィンドウを閉じてもトレイで監視を継続
 - 新しい版の確認と、アプリの中からの更新
 - SteamVR との同時起動（任意）
+- iPhone のアプリから、今いるルームの状況と入退室の記録を見る（[Tailscale](https://tailscale.com/) 経由、任意。iPhone のアプリは準備中）
 
 ## 動作環境
 
@@ -44,6 +45,7 @@ Quest 単体（PC を使わない遊び方）では PC にログが出ないた�
 
 - VRChat が出力する `%USERPROFILE%\AppData\LocalLow\VRChat\VRChat\output_log_*.txt` を読むだけで、VRChat 本体には手を加えません。
 - インターネット通信は、下記の更新の確認とダウンロードだけです。画面下の「更新を確認」をオフにすると通信しません。
+  ただし「スマホから見る」をオンにしている間は、下記のとおり Tailscale のサーバとも通信します。
 - ログにはフレンド情報が含まれないため、フレンドかどうかやオンライン中のフレンド数は表示できません。
 - 入室時点でいた人と後から来た人の区別は、ログ中の自分の初期化記録（`Initialized PlayerAPI "…" is local`）の前後で判定しています。
 
@@ -54,7 +56,7 @@ Quest 単体（PC を使わない遊び方）では PC にログが出ないた�
 - 起動時に、VRChat の最新のログファイル 1 つを読み直して履歴を作ります。それより前のログは読みません。
 - 起動中は新しい記録を追加し、VRChat を再起動しても履歴を引き継ぎます。上限は 500 件で、超えると古いものから消えます。
 - アプリを終了すると履歴は消え、次の起動時に最新のログファイルから作り直します。
-- ディスクに保存するのは設定だけです（`%APPDATA%\com.ryoctrl.vrchatroommonitor`）。
+- ディスクに保存するのは設定だけです（`%APPDATA%\com.ryoctrl.vrchatroommonitor`）。「スマホから見る」を使うと、同じフォルダに登録した端末の一覧（`remote-devices.json`）と Tailscale の接続情報（`tailscale\`）も保存します。
 
 ### アプリの更新
 
@@ -64,6 +66,23 @@ Quest 単体（PC を使わない遊び方）では PC にログが出ないた�
 - 新しい版があると、画面上部とポップアップで知らせます。VR の最中に再起動しないよう、更新は「更新して再起動」を押したときに行います。
 - インストーラは、公開鍵（`src-tauri/tauri.conf.json`）で署名を検証してから実行します。
 - exe 版（インストーラを使っていない場合）は、更新するとインストール先が変わってしまうので、配布ページを案内します。
+
+### スマホから見る（Tailscale）
+
+自分の [Tailscale](https://tailscale.com/) のネットワーク（自分の端末どうしだけをつなぐ仮想ネットワーク）に、このアプリを端末「vrchat-room-monitor」として加え、同じアカウントでログインした iPhone から見られるようにします。初期状態ではオフで、インターネットには公開しません。PC に Tailscale を入れる必要はありません。
+
+1. iPhone に Tailscale のアプリを入れてログインします。
+2. 画面下の「スマホから見る」を開き、「スマホからの接続を有効にする」をオンにします。
+3. 「ブラウザで承認」を押し、開いたページで iPhone と同じアカウントにログインして、端末の追加を承認します。「MagicDNS と HTTPS Certificates を有効にしてください」と出たら、「DNS 設定を開く」から有効にします。
+4. 「登録用の QR を表示」を押し、iPhone のアプリで読み取ります（QR は 5 分間、一度だけ使えます）。
+
+- 接続できるのは、PC のアプリを承認した Tailscale アカウントでログインし、QR で登録した端末だけです。使わなくなった端末は「解除」で接続できなくなります。
+- スマホに渡すのは、画面と同じルームの状況と入退室の記録だけです。ログファイルの場所などの PC の情報は渡しません。
+- 通信は Tailscale の暗号化された接続と HTTPS で行います。Tailscale の補助プログラム（`VRChatRoomMonitor-Tailscale.exe`、Go 製。`sidecar/tsnet`）が、Tailscale の調整サーバや中継サーバと通信し、Tailscale の既定の動作として接続の記録を Tailscale に送ります。
+- HTTPS の証明書を取ると、端末名「vrchat-room-monitor」と tailnet の名前が、証明書の公開記録（Certificate Transparency）に載ります。
+- iPhone のアプリを閉じている間は通知できません（アプリを開いている間だけ、最新の状況を受け取ります）。
+- 補助プログラムは exe 単体には入れられないため、インストーラ版か zip 版で使えます。
+- スマホとの間の API は [spec/](spec/README.md) にまとめています。
 
 ### SteamVR との連携
 
@@ -96,15 +115,18 @@ flowchart LR
 crates/
   monitor-core/   ログの解析、ルーム状態、ログファイルの監視、設定（GUI に依存しない）
   steamvr/        OpenVR の呼び出し、登録ファイル、SteamVR の起動と終了の追従
+  remote/         スマホ向けの API、端末の登録、Tailscale の補助プログラムの起動と監視
   smoke-test/     ビルドした exe を起動して確認するプログラム
 src-tauri/        アプリ本体（ウィンドウ、トレイ、通知、コマンド）
 src/              画面
+sidecar/tsnet/    Tailscale の補助プログラム（Go、tsnet）
+spec/             スマホ向けの API の仕様
 packaging/        配布用の説明書、ライセンス一覧のテンプレート
-scripts/          ライセンス一覧の生成、配布ファイルの作成
+scripts/          補助プログラムのビルド、ライセンス一覧の生成、配布ファイルの作成
 assets/           アイコンの元データ
 ```
 
-必要なもの: [Rust](https://rustup.rs/)、Node.js 24、pnpm、[Tauri の前提条件](https://tauri.app/start/prerequisites/)
+必要なもの: [Rust](https://rustup.rs/)、Node.js 24、pnpm、[Tauri の前提条件](https://tauri.app/start/prerequisites/)、[Go](https://go.dev/)（補助プログラムのビルドとライセンス一覧の生成に使う。版は `sidecar/tsnet/go.mod`）
 
 ```bash
 pnpm install
@@ -112,6 +134,12 @@ pnpm install
 
 ```bash
 pnpm tauri dev
+```
+
+「スマホから見る」を開発中に試すときは、先に補助プログラムをビルドします（`sidecar/tsnet/bin/` にでき、デバッグビルドのアプリはそこから起動します）。
+
+```powershell
+./scripts/build-sidecar.ps1
 ```
 
 検査とテスト:
@@ -128,10 +156,14 @@ cargo fmt --all --check && cargo clippy --workspace --all-targets -- -D warnings
 cargo test --workspace --exclude vrchat-room-monitor
 ```
 
-ビルドと動作確認:
+```bash
+cd sidecar/tsnet && gofmt -l . && go vet ./... && go test ./...
+```
+
+ビルドと動作確認（補助プログラムをインストーラに入れ、exe の隣にも置く）:
 
 ```bash
-pnpm tauri build
+pnpm tauri build --config src-tauri/tauri.sidecar.conf.json
 ```
 
 ```bash

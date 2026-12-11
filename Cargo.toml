@@ -1,6 +1,6 @@
 [workspace]
 resolver = "3"
-members = ["crates/monitor-core", "crates/steamvr", "crates/smoke-test", "src-tauri"]
+members = ["crates/monitor-core", "crates/remote", "crates/steamvr", "crates/smoke-test", "src-tauri"]
 
 [workspace.package]
 edition = "2024"

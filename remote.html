@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="ja">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>スマホから見る</title>
+    <link rel="stylesheet" href="/src/remote.css" />
+    <script type="module" src="/src/remote.ts"></script>
+  </head>
+  <body>
+    <header>
+      <h1>スマホから見る</h1>
+      <p class="sub">
+        iPhone のアプリから、今いるルームの状況と入退室の記録を見られるようにします。
+        通信は Tailscale（自分の端末どうしだけをつなぐ仮想ネットワーク）の中だけで行い、インターネットには公開しません。
+        この PC に Tailscale を入れる必要はありません。
+      </p>
+    </header>
+
+    <label class="switch"><input id="enabled" type="checkbox" />スマホからの接続を有効にする</label>
+    <p id="status" class="status"></p>
+
+    <section>
+      <h2>準備</h2>
+      <ol class="steps">
+        <li data-step="enable">
+          <span class="mark"></span>
+          <div>
+            <p>上の「スマホからの接続を有効にする」をオンにする</p>
+          </div>
+        </li>
+        <li data-step="approve">
+          <span class="mark"></span>
+          <div>
+            <p>この PC を Tailscale の端末として承認する（初回だけ）</p>
+            <p class="sub">Tailscale のアカウントが無ければ、承認の画面から作れます。</p>
+            <div class="actions">
+              <button id="login" type="button" hidden>ブラウザで承認</button>
+              <button id="machines" type="button" hidden>管理画面を開く</button>
+            </div>
+          </div>
+        </li>
+        <li data-step="https">
+          <span class="mark"></span>
+          <div>
+            <p>Tailscale の DNS 設定で「MagicDNS」と「HTTPS Certificates」を有効にする（初回だけ）</p>
+            <div class="actions">
+              <button id="dns" type="button" hidden>DNS 設定を開く</button>
+            </div>
+          </div>
+        </li>
+        <li data-step="pair">
+          <span class="mark"></span>
+          <div>
+            <p>iPhone に Tailscale のアプリを入れて同じアカウントでログインし、VRChat Room Monitor のアプリで下の QR を読み取る</p>
+          </div>
+        </li>
+      </ol>
+    </section>
+
+    <section>
+      <h2>スマホを登録</h2>
+      <button id="pair" type="button">登録用の QR を表示</button>
+      <div id="pairing" class="pairing" hidden>
+        <div id="qr" class="qr"></div>
+        <div>
+          <p>コード <strong id="code" class="code"></strong></p>
+          <p class="sub">残り <span id="remaining"></span>・一度だけ使えます</p>
+          <p class="sub">QR を読み取れないときは、アプリに次の URL とコードを入力します。</p>
+          <p id="pair-url" class="url"></p>
+          <button id="pair-cancel" type="button" class="link">やめる</button>
+        </div>
+      </div>
+      <p id="pair-result" class="sub" hidden></p>
+    </section>
+
+    <section>
+      <h2>登録済みの端末</h2>
+      <p id="devices-empty" class="sub">まだありません</p>
+      <ul id="devices" class="devices"></ul>
+    </section>
+
+    <footer>
+      <p id="account" class="sub"></p>
+      <button id="logout" type="button" class="link" hidden>Tailscale からログアウト</button>
+    </footer>
+  </body>
+</html>

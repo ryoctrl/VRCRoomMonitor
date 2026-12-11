@@ -4,6 +4,7 @@
 //! 更新ファイルの署名は、インストールの前に Tauri の updater が検証する。
 
 use crate::notifier;
+use crate::remote;
 use crate::state::{self, AppState};
 use serde::Serialize;
 use std::thread;
@@ -126,6 +127,7 @@ pub async fn install(app: &AppHandle) -> Result<(), String> {
     );
 
     let progress_app = app.clone();
+    let finished_app = app.clone();
     let progress_version = version.clone();
     let mut downloaded: u64 = 0;
     let mut last_percent = None;
@@ -145,11 +147,15 @@ pub async fn install(app: &AppHandle) -> Result<(), String> {
                     );
                 }
             },
-            || {},
+            // インストーラが補助プログラムを置き換えられるよう、起動の前に止める
+            move || remote::shutdown(&finished_app),
         )
         .await;
 
     result.map_err(|error| {
+        // インストールできなかったので、止めた補助プログラムを設定どおりに動かし直す
+        let restart = app.clone();
+        tauri::async_runtime::spawn_blocking(move || remote::sync(&restart));
         let message = error.to_string();
         set_status(
             app,
