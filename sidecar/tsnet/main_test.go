@@ -39,7 +39,7 @@ func TestProxyForwardsWithVerifiedLoginAndHost(t *testing.T) {
 	defer backend.Close()
 	target, _ := url.Parse(backend.URL)
 
-	req := httptest.NewRequest("GET", "https://vrchat-room-monitor.example.ts.net/api/v1/ping", nil)
+	req := httptest.NewRequest("GET", "https://vrc-room-monitor.example.ts.net/api/v1/ping", nil)
 	req.Header.Set("Tailscale-User-Login", "attacker@example.invalid")
 	req.Header.Set("Authorization", "Bearer token")
 	req = req.WithContext(context.WithValue(req.Context(), loginKey{}, "owner@example.invalid"))
@@ -52,7 +52,7 @@ func TestProxyForwardsWithVerifiedLoginAndHost(t *testing.T) {
 	if gotLogin != "owner@example.invalid" {
 		t.Fatalf("backend saw login %q", gotLogin)
 	}
-	if gotHost != "vrchat-room-monitor.example.ts.net" {
+	if gotHost != "vrc-room-monitor.example.ts.net" {
 		t.Fatalf("backend saw host %q", gotHost)
 	}
 	if gotAuth != "Bearer token" {
@@ -82,12 +82,12 @@ func TestPrefetchCertGetsTheFirstDomain(t *testing.T) {
 	var got string
 	ok := prefetchCert(context.Background(),
 		func(context.Context) ([]string, error) {
-			return []string{"vrchat-room-monitor.example.ts.net", "other.example.ts.net"}, nil
+			return []string{"vrc-room-monitor.example.ts.net", "other.example.ts.net"}, nil
 		},
 		func(_ context.Context, d string) error { got = d; return nil },
 		func(err error) { t.Fatalf("unexpected error: %v", err) },
 	)
-	if !ok || got != "vrchat-room-monitor.example.ts.net" {
+	if !ok || got != "vrc-room-monitor.example.ts.net" {
 		t.Fatalf("ok=%v domain=%q", ok, got)
 	}
 }
@@ -98,7 +98,7 @@ func TestPrefetchCertRetriesAfterAFailure(t *testing.T) {
 	defer func() { certRetry = old }()
 	calls, errs := 0, 0
 	ok := prefetchCert(context.Background(),
-		func(context.Context) ([]string, error) { return []string{"vrchat-room-monitor.example.ts.net"}, nil },
+		func(context.Context) ([]string, error) { return []string{"vrc-room-monitor.example.ts.net"}, nil },
 		func(context.Context, string) error {
 			calls++
 			if calls == 1 {

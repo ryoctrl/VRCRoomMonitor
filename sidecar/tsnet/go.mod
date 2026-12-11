@@ -1,4 +1,4 @@
-module github.com/ryoctrl/VRChatRoomMonitor/sidecar/tsnet
+module github.com/ryoctrl/VRCRoomMonitor/sidecar/tsnet
 
 go 1.27.4
 

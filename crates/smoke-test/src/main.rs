@@ -22,7 +22,7 @@ use windows_sys::Win32::UI::WindowsAndMessaging::{
 };
 
 const TIMEOUT: Duration = Duration::from_secs(60);
-const APP_NAME: &str = "VRChat Room Monitor";
+const APP_NAME: &str = "VRC Room Monitor";
 const WORLD: &str = "スモークテスト";
 const USER: &str = "usr_00000000-0000-0000-0000-00000000000";
 const LOG_FILE: &str = "output_log_2026-01-01_00-00-00.txt";

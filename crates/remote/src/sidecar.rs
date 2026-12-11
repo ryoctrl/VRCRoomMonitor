@@ -16,7 +16,7 @@ use std::thread;
 use std::time::{Duration, Instant};
 
 /// tailnet での端末名（既に使われていると Tailscale が番号を付ける）。証明書の公開記録に載る
-pub const HOSTNAME: &str = "vrchat-room-monitor";
+pub const HOSTNAME: &str = "vrc-room-monitor";
 /// 補助プログラムが自分で終了したときに、起動し直すまで待つ時間（失敗が続くほど長くする）
 pub const RESTART_DELAYS: &[Duration] = &[
     Duration::from_secs(2),

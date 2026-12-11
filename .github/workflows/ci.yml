@@ -57,16 +57,16 @@ jobs:
         run: cargo clippy --workspace --all-targets -- -D warnings
       # アプリ本体（Tauri）のテストは無いので除外する。ロジックは crates/ でテストしている
       - name: Test Rust
-        run: cargo test --workspace --exclude vrchat-room-monitor
+        run: cargo test --workspace --exclude vrc-room-monitor
       # 補助プログラムをインストーラに入れ、exe の隣にも置く
       - name: Build app
         run: pnpm tauri build --config src-tauri/tauri.sidecar.conf.json
       - name: Smoke test
-        run: cargo run -p smoke-test -- target/release/VRChatRoomMonitor.exe
+        run: cargo run -p smoke-test -- target/release/VRCRoomMonitor.exe
       - name: Package
         run: ./scripts/package-release.ps1
       - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: VRChatRoomMonitor
+          name: VRCRoomMonitor
           path: artifacts/*
           if-no-files-found: error

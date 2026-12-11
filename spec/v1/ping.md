@@ -22,12 +22,12 @@
 - Response Status: `200`
 
 ```json
-{ "app": "VRChat Room Monitor", "version": "0.3.0", "device": "iPhone" }
+{ "app": "VRC Room Monitor", "version": "0.3.0", "device": "iPhone" }
 ```
 
 | 項目 | 型 | 説明 |
 |---|---|---|
-| `app` | string | 常に `VRChat Room Monitor` |
+| `app` | string | 常に `VRC Room Monitor` |
 | `version` | string | PC のアプリの版 |
 | `device` | string | 合言葉の端末名 |
 

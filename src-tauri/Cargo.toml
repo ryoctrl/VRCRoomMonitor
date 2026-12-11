@@ -1,5 +1,5 @@
 [package]
-name = "vrchat-room-monitor"
+name = "vrc-room-monitor"
 version = "0.3.1"
 description = "VRChat のログを監視して、現在のルームの状況と入退室の記録をデスクトップに表示する"
 authors = ["RYOCTRL"]

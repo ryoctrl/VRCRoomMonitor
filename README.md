@@ -1,21 +1,23 @@
-# VRChat Room Monitor
+# VRC Room Monitor
 
-[![CI](https://github.com/ryoctrl/VRChatRoomMonitor/actions/workflows/ci.yml/badge.svg)](https://github.com/ryoctrl/VRChatRoomMonitor/actions/workflows/ci.yml)
+[![CI](https://github.com/ryoctrl/VRCRoomMonitor/actions/workflows/ci.yml/badge.svg)](https://github.com/ryoctrl/VRCRoomMonitor/actions/workflows/ci.yml)
 
 VRChat のログファイルを監視して、今いるルームの状況と入退室の記録をデスクトップに表示する Windows 用のアプリです。
 VR ゴーグルを外してデスクトップで作業している間に誰かが入ってきても、画面右下のポップアップと通知音で気づけます。
 
 VRChat Inc. の公式ツールではなく、同社とは関係ありません。
 
+0.3.1 までは「VRChat Room Monitor」という名前でした。
+
 ## ダウンロード
 
-[Releases](https://github.com/ryoctrl/VRChatRoomMonitor/releases/latest) から選んでください。
+[Releases](https://github.com/ryoctrl/VRCRoomMonitor/releases/latest) から選んでください。
 
 | ファイル | 内容 |
 |---|---|
-| `VRChatRoomMonitor-<版>-setup.exe` | インストーラ（おすすめ）。アプリの中から更新でき、WebView2 ランタイムが無い PC では自動で導入する |
-| `VRChatRoomMonitor.exe` | そのまま実行できる exe。更新は配布ページから手動で行う。スマホから見る機能は使えない |
-| `VRChatRoomMonitor-<版>-windows-x64.zip` | exe、Tailscale の補助プログラム、説明書、ライセンス文書 |
+| `VRCRoomMonitor-<版>-setup.exe` | インストーラ（おすすめ）。アプリの中から更新でき、WebView2 ランタイムが無い PC では自動で導入する |
+| `VRCRoomMonitor.exe` | そのまま実行できる exe。更新は配布ページから手動で行う。スマホから見る機能は使えない |
+| `VRCRoomMonitor-<版>-windows-x64.zip` | exe、Tailscale の補助プログラム、説明書、ライセンス文書 |
 
 電子署名の無いアプリのため、初回は「Windows によって PC が保護されました」と表示されることがあります。その場合は「詳細情報」→「実行」を押してください。
 
@@ -28,7 +30,7 @@ VRChat Inc. の公式ツールではなく、同社とは関係ありません�
 - 配信に映すときなどに、記録の表示を現在のワールドの分だけに絞る切り替え（「現在のワールドのみ」。招待やグループ通知も隠します。ポップアップは別の設定で、この切り替えでは変わりません）
 - 後から誰かが入ってきたときや招待、グループ通知が届いたときの、画面右下のポップアップ、通知音、タスクバーの点滅
 - 通知音は入室、退室、招待などごとに、オリジナルの 5 種類、Windows 標準、なしから選択（選ぶとその場で鳴る）
-- ウィンドウの題名を「VRChat Room Monitor」に固定する切り替え（「タイトルを固定」。配信ソフトのウィンドウキャプチャで題名を一致させたいときに）
+- ウィンドウの題名を「VRC Room Monitor」に固定する切り替え（「タイトルを固定」。配信ソフトのウィンドウキャプチャで題名を一致させたいときに）
 - ウィンドウを閉じてもトレイで監視を継続
 - 新しい版の確認と、アプリの中からの更新
 - SteamVR との同時起動（任意）
@@ -66,10 +68,11 @@ Quest 単体（PC を使わない遊び方）では PC にログが出ないた�
 - 新しい版があると、画面上部とポップアップで知らせます。VR の最中に再起動しないよう、更新は「更新して再起動」を押したときに行います。
 - インストーラは、公開鍵（`src-tauri/tauri.conf.json`）で署名を検証してから実行します。
 - exe 版（インストーラを使っていない場合）は、更新するとインストール先が変わってしまうので、配布ページを案内します。
+- 0.3.1 までの「VRChat Room Monitor」をインストーラ版で更新すると、新しい名前のフォルダ（`%LOCALAPPDATA%\VRC Room Monitor`）に入れ直し、古い版をアンインストールします。設定、スタートメニューとデスクトップのショートカット、タスクバーのピン留めは引き継ぎます（`src-tauri/windows/hooks.nsh`）。
 
 ### スマホから見る（Tailscale）
 
-自分の [Tailscale](https://tailscale.com/) のネットワーク（自分の端末どうしだけをつなぐ仮想ネットワーク）に、このアプリを端末「vrchat-room-monitor」として加え、同じアカウントでログインした iPhone から見られるようにします。初期状態ではオフで、インターネットには公開しません。PC に Tailscale を入れる必要はありません。
+自分の [Tailscale](https://tailscale.com/) のネットワーク（自分の端末どうしだけをつなぐ仮想ネットワーク）に、このアプリを端末「vrc-room-monitor」として加え、同じアカウントでログインした iPhone から見られるようにします。初期状態ではオフで、インターネットには公開しません。PC に Tailscale を入れる必要はありません。
 
 1. iPhone に Tailscale のアプリを入れてログインします。
 2. 画面下の「スマホから見る」を開き、「スマホからの接続を有効にする」をオンにします。
@@ -78,8 +81,8 @@ Quest 単体（PC を使わない遊び方）では PC にログが出ないた�
 
 - 接続できるのは、PC のアプリを承認した Tailscale アカウントでログインし、QR で登録した端末だけです。使わなくなった端末は「解除」で接続できなくなります。
 - スマホに渡すのは、画面と同じルームの状況と入退室の記録だけです。ログファイルの場所などの PC の情報は渡しません。
-- 通信は Tailscale の暗号化された接続と HTTPS で行います。Tailscale の補助プログラム（`VRChatRoomMonitor-Tailscale.exe`、Go 製。`sidecar/tsnet`）が、Tailscale の調整サーバや中継サーバと通信し、Tailscale の既定の動作として接続の記録を Tailscale に送ります。
-- HTTPS の証明書を取ると、端末名「vrchat-room-monitor」と tailnet の名前が、証明書の公開記録（Certificate Transparency）に載ります。
+- 通信は Tailscale の暗号化された接続と HTTPS で行います。Tailscale の補助プログラム（`VRCRoomMonitor-Tailscale.exe`、Go 製。`sidecar/tsnet`）が、Tailscale の調整サーバや中継サーバと通信し、Tailscale の既定の動作として接続の記録を Tailscale に送ります。
+- HTTPS の証明書を取ると、端末名「vrc-room-monitor」と tailnet の名前が、証明書の公開記録（Certificate Transparency）に載ります。
 - iPhone のアプリを閉じている間は通知できません（アプリを開いている間だけ、最新の状況を受け取ります）。
 - 補助プログラムは exe 単体には入れられないため、インストーラ版か zip 版で使えます。
 - スマホとの間の API は [spec/](spec/README.md) にまとめています。
@@ -153,7 +156,7 @@ cargo fmt --all --check && cargo clippy --workspace --all-targets -- -D warnings
 ```
 
 ```bash
-cargo test --workspace --exclude vrchat-room-monitor
+cargo test --workspace --exclude vrc-room-monitor
 ```
 
 ```bash
@@ -167,7 +170,7 @@ pnpm tauri build --config src-tauri/tauri.sidecar.conf.json
 ```
 
 ```bash
-cargo run -p smoke-test -- target/release/VRChatRoomMonitor.exe
+cargo run -p smoke-test -- target/release/VRCRoomMonitor.exe
 ```
 
 通知音は音源ファイルを持たず、`crates/monitor-core/src/sound.rs` の音符から合成しています。次のコマンドで `target/sounds` に WAV ファイルとして書き出して聞けます。

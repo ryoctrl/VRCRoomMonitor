@@ -19,7 +19,7 @@ fn content(exe: &Path, image: &Path, launch_argument: &str) -> String {
             "is_dashboard_overlay": true,
             "image_path": image,
             "strings": { "en_us": {
-                "name": "VRChat Room Monitor",
+                "name": "VRC Room Monitor",
                 "description": "Shows the current VRChat room and join log on the desktop.",
             }},
         }],

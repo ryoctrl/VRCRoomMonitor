@@ -5,7 +5,7 @@ members = ["crates/monitor-core", "crates/remote", "crates/steamvr", "crates/smo
 [workspace.package]
 edition = "2024"
 license = "MIT"
-repository = "https://github.com/ryoctrl/VRChatRoomMonitor"
+repository = "https://github.com/ryoctrl/VRCRoomMonitor"
 
 [workspace.lints.rust]
 unsafe_op_in_unsafe_fn = "deny"

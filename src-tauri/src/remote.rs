@@ -19,10 +19,10 @@ use tauri::{AppHandle, Manager};
 use tauri_plugin_opener::OpenerExt;
 
 /// 配布物で exe の隣に置く補助プログラム
-const SIDECAR_EXE: &str = "VRChatRoomMonitor-Tailscale.exe";
+const SIDECAR_EXE: &str = "VRCRoomMonitor-Tailscale.exe";
 /// 開発中は scripts/build-sidecar.ps1 が作ったものを使う
 const DEV_SIDECAR: &str =
-    "../sidecar/tsnet/bin/VRChatRoomMonitor-Tailscale-x86_64-pc-windows-msvc.exe";
+    "../sidecar/tsnet/bin/VRCRoomMonitor-Tailscale-x86_64-pc-windows-msvc.exe";
 const TAILSCALE_DNS_URL: &str = "https://login.tailscale.com/admin/dns";
 const TAILSCALE_MACHINES_URL: &str = "https://login.tailscale.com/admin/machines";
 

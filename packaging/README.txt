@@ -1,4 +1,4 @@
-VRChat Room Monitor  v{VERSION}
+VRC Room Monitor  v{VERSION}
 ==============================
 
 ■ これは何？
@@ -7,7 +7,7 @@ VR ゴーグルを外してデスクトップで作業している間に誰か�
 画面右下のポップアップと通知音で気づけます。
 
 ■ 使い方
-1. zip を展開し、VRChatRoomMonitor.exe をダブルクリックします（インストールは不要です）。
+1. zip を展開し、VRCRoomMonitor.exe をダブルクリックします（インストールは不要です）。
 2. VRChat を起動中なら、すぐに現在のルームが表示されます。
    VRChat より先に起動しておいても構いません。VRChat を再起動しても自動で追従します。
 
@@ -29,7 +29,7 @@ VR ゴーグルを外してデスクトップで作業している間に誰か�
               招待やグループ通知も隠します（配信に映すときなど）。
               ポップアップはこの切り替えでは変わりません。
 ・下部        常に最前面 / ポップアップ / 通知音 / 退室も通知 / タイトルを固定 / SteamVR と同時に起動 の切り替え
-              「タイトルを固定」をオンにすると、ウィンドウの題名が「VRChat Room Monitor」のまま
+              「タイトルを固定」をオンにすると、ウィンドウの題名が「VRC Room Monitor」のまま
               変わらなくなります（配信ソフトのウィンドウキャプチャで題名を一致させたいときに）。
               入室、退室、招待などの音は、それぞれの一覧から選べます（選ぶとその場で鳴ります）。
               退室の音は「退室も通知」がオンのときに選べます。
@@ -73,13 +73,13 @@ iPhone のアプリ（準備中）から今いるルームの状況と入退室�
 
 1. iPhone に Tailscale のアプリを入れてログインします。
 2. 画面下の「スマホから見る」を開き、「スマホからの接続を有効にする」をオンにします。
-3. 「ブラウザで承認」を押し、iPhone と同じアカウントで端末「vrchat-room-monitor」の追加を承認します。
+3. 「ブラウザで承認」を押し、iPhone と同じアカウントで端末「vrc-room-monitor」の追加を承認します。
    「MagicDNS と HTTPS Certificates を有効にしてください」と出たら、「DNS 設定を開く」から有効にします。
 4. 「登録用の QR を表示」を押し、iPhone のアプリで読み取ります（5 分間、一度だけ使えます）。
 
 接続できるのは、承認した Tailscale アカウントでログインし、QR で登録した端末だけです。
-この機能には同じフォルダの VRChatRoomMonitor-Tailscale.exe を使います。
-VRChatRoomMonitor.exe と同じフォルダに置いたままにしてください。
+この機能には同じフォルダの VRCRoomMonitor-Tailscale.exe を使います。
+VRCRoomMonitor.exe と同じフォルダに置いたままにしてください。
 HTTPS の証明書を取ると、端末名と tailnet の名前が証明書の公開記録に載ります。
 
 ■ 安全性について
@@ -104,7 +104,7 @@ HTTPS の証明書を取ると、端末名と tailnet の名前が証明書の�
 本ソフトウェアは MIT ライセンスで公開しています（全文は LICENSE.txt）。
 著作権表示とライセンス文を残せば、改変・再配布も自由に行えます。
 無保証で提供され、利用によって生じたいかなる損害についても作者は責任を負いません。
-exe と VRChatRoomMonitor-Tailscale.exe に含まれるライブラリのライセンスは
+exe と VRCRoomMonitor-Tailscale.exe に含まれるライブラリのライセンスは
 THIRD-PARTY-NOTICES.html を参照してください。
 本ソフトウェアは VRChat Inc. の公式ツールではなく、同社とは関係ありません。
-ソースコード: https://github.com/ryoctrl/VRChatRoomMonitor
+ソースコード: https://github.com/ryoctrl/VRCRoomMonitor

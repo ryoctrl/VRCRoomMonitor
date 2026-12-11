@@ -15,7 +15,7 @@ use tauri_plugin_updater::UpdaterExt;
 
 const FIRST_CHECK_DELAY: Duration = Duration::from_secs(15);
 const CHECK_INTERVAL: Duration = Duration::from_secs(6 * 60 * 60);
-const RELEASES_URL: &str = "https://github.com/ryoctrl/VRChatRoomMonitor/releases/latest";
+const RELEASES_URL: &str = "https://github.com/ryoctrl/VRCRoomMonitor/releases/latest";
 
 #[derive(Debug, Clone, Default, PartialEq, Eq, Serialize)]
 #[serde(rename_all = "camelCase", tag = "state")]

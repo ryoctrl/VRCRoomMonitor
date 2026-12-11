@@ -1,4 +1,4 @@
-//! VRChat Room Monitor: VRChat のログを監視し、現在のルームの状況と入退室の記録を表示する。
+//! VRC Room Monitor: VRChat のログを監視し、現在のルームの状況と入退室の記録を表示する。
 
 #![cfg_attr(not(debug_assertions), windows_subsystem = "windows")]
 
@@ -26,7 +26,7 @@ const ICON_PNG: &[u8] = include_bytes!("../icons/128x128.png");
 fn main() {
     let args = Args::parse(std::env::args().skip(1));
     if args.self_check {
-        let code = match steamvr::self_check(&std::env::temp_dir().join("VRChatRoomMonitor")) {
+        let code = match steamvr::self_check(&std::env::temp_dir().join("VRCRoomMonitor")) {
             Ok(()) => 0,
             Err(_) => 3,
         };
