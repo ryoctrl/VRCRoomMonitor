@@ -7,6 +7,7 @@ pub const APP_NAME: &str = "VRChat Room Monitor";
 pub const MAIN: &str = "main";
 pub const TRAY: &str = "main";
 const LICENSES: &str = "licenses";
+pub const REMOTE: &str = "remote";
 const POPUP_PREFIX: &str = "popup-";
 
 pub fn popup_label(slot: usize) -> String {
@@ -50,6 +51,23 @@ pub fn open_main(app: &AppHandle) {
             eprintln!("failed to open the window: {error}");
         }
     });
+}
+
+/// スマホから見る機能の設定。
+pub fn open_remote(app: &AppHandle) -> tauri::Result<()> {
+    if let Some(window) = app.get_webview_window(REMOTE) {
+        return window
+            .unminimize()
+            .and_then(|()| window.show())
+            .and_then(|()| window.set_focus());
+    }
+    WebviewWindowBuilder::new(app, REMOTE, WebviewUrl::App("remote.html".into()))
+        .title(format!("スマホから見る - {APP_NAME}"))
+        .inner_size(460.0, 720.0)
+        .min_inner_size(360.0, 480.0)
+        .theme(Some(Theme::Dark))
+        .build()?;
+    Ok(())
 }
 
 pub fn open_licenses(app: &AppHandle) -> tauri::Result<()> {

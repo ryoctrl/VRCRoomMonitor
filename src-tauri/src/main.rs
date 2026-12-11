@@ -4,6 +4,7 @@
 
 mod commands;
 mod notifier;
+mod remote;
 mod state;
 mod updates;
 mod window;
@@ -59,6 +60,14 @@ fn main() {
             commands::dismiss_popup,
             commands::install_update,
             commands::open_releases,
+            commands::open_remote,
+            commands::set_remote_access,
+            commands::start_pairing,
+            commands::cancel_pairing,
+            commands::revoke_device,
+            commands::open_tailscale_login,
+            commands::open_tailscale_admin,
+            commands::logout_tailscale,
         ])
         .setup(move |app| setup(app.handle(), args).map_err(Into::into))
         .on_window_event(|window, event| {
@@ -69,14 +78,14 @@ fn main() {
         })
         .build(tauri::generate_context!())
         .expect("failed to build the application")
-        .run(|_app, event| {
+        .run(|app, event| match event {
             // ウィンドウを閉じても WebView だけを解放し、トレイで監視を続ける
-            if let RunEvent::ExitRequested {
+            RunEvent::ExitRequested {
                 code: None, api, ..
-            } = event
-            {
-                api.prevent_exit();
-            }
+            } => api.prevent_exit(),
+            // 補助プログラムは入力が閉じれば自分で終わるが、tailnet から抜ける処理を待って止める
+            RunEvent::Exit => remote::shutdown(app),
+            _ => {}
         });
 }
 
@@ -96,6 +105,7 @@ fn setup(app: &AppHandle, args: Args) -> tauri::Result<()> {
     };
     let settings_path = data_dir.join("settings.json");
     let settings = Settings::load(&settings_path);
+    let app_version = app.package_info().version.to_string();
 
     app.manage(AppState {
         inner: Mutex::new(Inner {
@@ -103,12 +113,13 @@ fn setup(app: &AppHandle, args: Args) -> tauri::Result<()> {
             settings,
             steamvr: steamvr::Status::default(),
             update: updates::UpdateStatus::default(),
-            app_version: app.package_info().version.to_string(),
+            app_version: app_version.clone(),
         }),
         settings_path,
         pending_update: Mutex::new(None),
         steamvr: OnceLock::new(),
         watcher: OnceLock::new(),
+        remote: remote::Remote::new(&data_dir, app_version),
     });
 
     build_tray(app)?;
@@ -122,6 +133,7 @@ fn setup(app: &AppHandle, args: Args) -> tauri::Result<()> {
     });
     let state = app.state::<AppState>();
     let _ = state.watcher.set(watcher);
+    remote::sync(app);
 
     if !args.no_steamvr {
         let _ = state

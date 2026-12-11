@@ -1,5 +1,6 @@
 //! アプリ全体の状態と、画面への反映。
 
+use crate::remote::{Remote, RemoteView};
 use crate::updates::UpdateStatus;
 use crate::window;
 use monitor_core::monitor::{Monitor, RoomView};
@@ -21,6 +22,8 @@ pub struct AppState {
     pub steamvr: OnceLock<steamvr::Handle>,
     /// 保持している間だけログの監視が続く
     pub watcher: OnceLock<WatcherHandle>,
+    /// スマホから見る機能
+    pub remote: Remote,
 }
 
 pub struct Inner {
@@ -41,19 +44,10 @@ pub struct Snapshot {
     steamvr: steamvr::Status,
     update: UpdateStatus,
     app_version: String,
+    remote: RemoteView,
 }
 
 impl Inner {
-    pub fn snapshot(&self) -> Snapshot {
-        Snapshot {
-            room: self.monitor.view(),
-            settings: self.settings.clone(),
-            steamvr: self.steamvr.clone(),
-            update: self.update.clone(),
-            app_version: self.app_version.clone(),
-        }
-    }
-
     /// トレイの説明。今のルームの状況を含む。
     pub fn room_title(&self) -> String {
         match self.monitor.summary() {
@@ -77,6 +71,18 @@ impl AppState {
         self.inner.lock().expect("state lock is never poisoned")
     }
 
+    pub fn snapshot(&self) -> Snapshot {
+        let inner = self.lock();
+        Snapshot {
+            room: inner.monitor.view(),
+            settings: inner.settings.clone(),
+            steamvr: inner.steamvr.clone(),
+            update: inner.update.clone(),
+            app_version: inner.app_version.clone(),
+            remote: self.remote.view(inner.settings.remote_access),
+        }
+    }
+
     /// 設定を変更して保存する。保存に失敗しても、動作中の設定は変更したまま続ける。
     pub fn update_settings(&self, change: impl FnOnce(&mut Settings)) {
         let mut inner = self.lock();
@@ -85,13 +91,15 @@ impl AppState {
     }
 }
 
-/// 現在の状態を画面、ウィンドウの題名、トレイの説明に反映する。
+/// 現在の状態を画面、ウィンドウの題名、トレイの説明、スマホに反映する。
 pub fn publish(app: &AppHandle) {
-    let (snapshot, window_title, room_title) = {
-        let state = app.state::<AppState>();
+    let state = app.state::<AppState>();
+    let snapshot = state.snapshot();
+    let (window_title, room_title) = {
         let inner = state.lock();
-        (inner.snapshot(), inner.window_title(), inner.room_title())
+        (inner.window_title(), inner.room_title())
     };
+    state.remote.publish_room(&snapshot.room);
     let _ = app.emit(SNAPSHOT_EVENT, &snapshot);
     if let Some(main) = app.get_webview_window(window::MAIN) {
         let _ = main.set_title(&window_title);

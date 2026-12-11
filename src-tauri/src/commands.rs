@@ -1,6 +1,7 @@
 //! 画面から呼ばれるコマンド。
 
 use crate::notifier;
+use crate::remote::{self, PairingView};
 use crate::state::{self, AppState, Snapshot};
 use crate::updates;
 use crate::window;
@@ -10,7 +11,7 @@ use tauri::{AppHandle, Manager, State, WebviewWindow};
 
 #[tauri::command]
 pub fn get_snapshot(state: State<'_, AppState>) -> Snapshot {
-    state.lock().snapshot()
+    state.snapshot()
 }
 
 #[derive(Deserialize)]
@@ -120,4 +121,49 @@ pub async fn install_update(app: AppHandle) -> Result<(), String> {
 #[tauri::command]
 pub async fn open_releases(app: AppHandle) -> Result<(), String> {
     updates::open_releases(&app)
+}
+
+#[tauri::command]
+pub async fn open_remote(app: AppHandle) -> Result<(), String> {
+    window::open_remote(&app).map_err(|error| error.to_string())
+}
+
+/// 補助プログラムの停止を数秒待つことがあるので、画面を止めないよう別スレッドで行う。
+#[tauri::command]
+pub async fn set_remote_access(app: AppHandle, enabled: bool) -> Result<(), String> {
+    app.state::<AppState>()
+        .update_settings(|settings| settings.remote_access = enabled);
+    tauri::async_runtime::spawn_blocking(move || remote::sync(&app))
+        .await
+        .map_err(|error| error.to_string())
+}
+
+#[tauri::command]
+pub fn start_pairing(state: State<'_, AppState>) -> Result<PairingView, String> {
+    remote::start_pairing(&state.remote)
+}
+
+#[tauri::command]
+pub fn cancel_pairing(state: State<'_, AppState>, code: String) {
+    remote::cancel_pairing(&state.remote, &code);
+}
+
+#[tauri::command]
+pub fn revoke_device(app: AppHandle, id: String) -> Result<(), String> {
+    remote::revoke_device(&app, &id)
+}
+
+#[tauri::command]
+pub fn open_tailscale_login(app: AppHandle) -> Result<(), String> {
+    remote::open_login(&app)
+}
+
+#[tauri::command]
+pub fn open_tailscale_admin(app: AppHandle, page: String) -> Result<(), String> {
+    remote::open_admin(&app, &page)
+}
+
+#[tauri::command]
+pub fn logout_tailscale(app: AppHandle) {
+    remote::logout(&app);
 }

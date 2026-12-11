@@ -22,6 +22,10 @@ jobs:
           node-version: "24"
           cache: pnpm
       - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
+        with:
+          go-version-file: sidecar/tsnet/go.mod
+          cache-dependency-path: sidecar/tsnet/go.sum
       - name: Install frontend dependencies
         run: pnpm install --frozen-lockfile
       - name: Check frontend
@@ -31,6 +35,18 @@ jobs:
           pnpm test
       - name: Check Rust formatting
         run: cargo fmt --all --check
+      # スマホから見る機能で使う Tailscale の補助プログラム
+      - name: Check Tailscale sidecar
+        working-directory: sidecar/tsnet
+        run: |
+          $unformatted = gofmt -l .
+          if ($unformatted) { throw "gofmt: $unformatted" }
+          go vet ./...
+          if ($LASTEXITCODE -ne 0) { throw "go vet failed" }
+          go test ./...
+          if ($LASTEXITCODE -ne 0) { throw "go test failed" }
+      - name: Build Tailscale sidecar
+        run: ./scripts/build-sidecar.ps1
       - name: Generate third-party notices
         run: |
           cargo install cargo-about --version 0.9.3 --locked --features cli
@@ -42,8 +58,9 @@ jobs:
       # アプリ本体（Tauri）のテストは無いので除外する。ロジックは crates/ でテストしている
       - name: Test Rust
         run: cargo test --workspace --exclude vrchat-room-monitor
+      # 補助プログラムをインストーラに入れ、exe の隣にも置く
       - name: Build app
-        run: pnpm tauri build
+        run: pnpm tauri build --config src-tauri/tauri.sidecar.conf.json
       - name: Smoke test
         run: cargo run -p smoke-test -- target/release/VRChatRoomMonitor.exe
       - name: Package

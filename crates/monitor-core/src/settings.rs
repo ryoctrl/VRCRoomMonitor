@@ -28,6 +28,8 @@ pub struct Settings {
     pub sound_leave: Sound,
     /// 招待やグループ通知など
     pub sound_notice: Sound,
+    /// スマホのアプリから見られるようにする（Tailscale 経由のリモート API）
+    pub remote_access: bool,
 }
 
 impl Default for Settings {
@@ -45,6 +47,7 @@ impl Default for Settings {
             sound_join: Sound::Chime,
             sound_leave: Sound::Soft,
             sound_notice: Sound::Bell,
+            remote_access: false,
         }
     }
 }
@@ -111,6 +114,7 @@ mod tests {
         assert!(!loaded.current_world_only);
         assert!(!loaded.fixed_title);
         assert_eq!(loaded.sound_join, Sound::Chime);
+        assert!(!loaded.remote_access);
         std::fs::remove_dir_all(path.parent().unwrap()).unwrap();
     }
 
@@ -157,6 +161,16 @@ mod tests {
         };
         let json = serde_json::to_value(settings).unwrap();
         assert_eq!(json["currentWorldOnly"], true);
+    }
+
+    #[test]
+    fn remote_access_uses_the_name_the_ui_expects() {
+        let settings = Settings {
+            remote_access: true,
+            ..Settings::default()
+        };
+        let json = serde_json::to_value(settings).unwrap();
+        assert_eq!(json["remoteAccess"], true);
     }
 
     #[test]

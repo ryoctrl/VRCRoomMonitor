@@ -66,25 +66,45 @@ exe 版は「配布ページを開く」から新しい版をダウンロード�
 ・PC 版 VRChat（Steam 版、Meta Quest Link や Steam Link で PC につないで遊ぶ場合も含む）
   ※ Quest 単体（PC を使わない遊び方）では PC にログが出ないため使えません。
 
+■ スマホから見る（任意）
+自分の Tailscale（自分の端末どうしだけをつなぐ仮想ネットワーク）を通して、
+iPhone のアプリ（準備中）から今いるルームの状況と入退室の記録を見られます。
+初期状態ではオフで、インターネットには公開しません。PC に Tailscale を入れる必要はありません。
+
+1. iPhone に Tailscale のアプリを入れてログインします。
+2. 画面下の「スマホから見る」を開き、「スマホからの接続を有効にする」をオンにします。
+3. 「ブラウザで承認」を押し、iPhone と同じアカウントで端末「vrchat-room-monitor」の追加を承認します。
+   「MagicDNS と HTTPS Certificates を有効にしてください」と出たら、「DNS 設定を開く」から有効にします。
+4. 「登録用の QR を表示」を押し、iPhone のアプリで読み取ります（5 分間、一度だけ使えます）。
+
+接続できるのは、承認した Tailscale アカウントでログインし、QR で登録した端末だけです。
+この機能には同じフォルダの VRChatRoomMonitor-Tailscale.exe を使います。
+VRChatRoomMonitor.exe と同じフォルダに置いたままにしてください。
+HTTPS の証明書を取ると、端末名と tailnet の名前が証明書の公開記録に載ります。
+
 ■ 安全性について
 ・VRChat が PC に書き出すログファイル
   （%USERPROFILE%\AppData\LocalLow\VRChat\VRChat\output_log_*.txt）を読むだけです。
 ・VRChat 本体の改変、VRChat アカウントへのログインは行いません。
 ・インターネット通信は、新しい版の確認と更新のダウンロード（GitHub）だけです。
   画面下の「更新を確認」をオフにすると通信しません。
+  「スマホから見る」をオンにしている間は、Tailscale のサーバとも通信し、
+  Tailscale の既定の動作として接続の記録を Tailscale に送ります。
 ・ログにはフレンドの情報が含まれないため、フレンドかどうかの判別や
   オンライン中のフレンド数の表示はできません。
 ・SteamVR の設定を変更するのは、上記の一覧への追加と同時起動の切り替えのときだけです。
 
 ■ 設定とアンインストール
 設定は %APPDATA%\com.ryoctrl.vrchatroommonitor に保存されます。
+「スマホから見る」を使うと、登録した端末の一覧と Tailscale の接続情報も同じフォルダに保存します。
 不要になったら、画面下の「SteamVR の一覧から削除」を押してからアプリを終了し、
-VRChatRoomMonitor.exe と上記のフォルダを削除してください。
+展開したフォルダと上記のフォルダを削除してください。
 
 ■ ライセンス
 本ソフトウェアは MIT ライセンスで公開しています（全文は LICENSE.txt）。
 著作権表示とライセンス文を残せば、改変・再配布も自由に行えます。
 無保証で提供され、利用によって生じたいかなる損害についても作者は責任を負いません。
-exe に含まれるライブラリのライセンスは THIRD-PARTY-NOTICES.html を参照してください。
+exe と VRChatRoomMonitor-Tailscale.exe に含まれるライブラリのライセンスは
+THIRD-PARTY-NOTICES.html を参照してください。
 本ソフトウェアは VRChat Inc. の公式ツールではなく、同社とは関係ありません。
 ソースコード: https://github.com/ryoctrl/VRChatRoomMonitor

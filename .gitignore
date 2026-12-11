@@ -5,3 +5,5 @@ node_modules/
 src-tauri/gen/
 # 第三者ライセンスの一覧はビルド時に生成する（scripts/generate-notices.ps1）
 /public/third-party-notices.html
+# Tailscale の補助プログラムはビルド時に作る（scripts/build-sidecar.ps1）
+/sidecar/tsnet/bin/

@@ -36,6 +36,7 @@ const steamVrAutostart = element<HTMLInputElement>("steamvr-autostart");
 const steamVrStatus = element("steamvr-status");
 const steamVrRemove = element<HTMLButtonElement>("steamvr-remove");
 const licenses = element<HTMLButtonElement>("licenses");
+const remote = element<HTMLButtonElement>("remote");
 const updateBanner = element("update");
 const updateText = element("update-text");
 const updateAction = element<HTMLButtonElement>("update-action");
@@ -218,6 +219,10 @@ updateAction.addEventListener("click", () => {
 
 licenses.addEventListener("click", () => {
   void invoke("open_licenses");
+});
+
+remote.addEventListener("click", () => {
+  void invoke("open_remote");
 });
 
 /**
