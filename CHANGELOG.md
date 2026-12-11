@@ -1,6 +1,6 @@
 # 更新履歴
 
-## 未公開
+## 0.3.0
 
 - iPhone のアプリから今いるルームの状況と入退室の記録を見るための、PC 側の機能「スマホから見る」を追加（Tailscale 経由、初期状態はオフ。iPhone のアプリは準備中）
   - インストーラと zip に Tailscale の補助プログラム `VRChatRoomMonitor-Tailscale.exe` が入ります。exe 単体では使えません
