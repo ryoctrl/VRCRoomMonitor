@@ -62,7 +62,7 @@ export function describeRemote(remote: RemoteStatus): RemoteStatusView {
       return { text: "この PC を Tailscale の端末として承認してください", className: "warn" };
     case "needsApproval":
       return {
-        text: "Tailscale の管理画面で、端末「vrchat-room-monitor」を承認してください",
+        text: "Tailscale の管理画面で、端末「vrc-room-monitor」を承認してください",
         className: "warn",
       };
     case "needsHttps":

@@ -185,10 +185,10 @@ mod tests {
     fn link_encodes_the_url_and_code() {
         assert_eq!(
             link(
-                "https://vrchat-room-monitor.tail0000.ts.net",
+                "https://vrc-room-monitor.tail0000.ts.net",
                 "ABCD-EFGH-JKLM-NPQR"
             ),
-            "vrcroommonitor://pair?u=https%3A%2F%2Fvrchat-room-monitor.tail0000.ts.net&c=ABCD-EFGH-JKLM-NPQR"
+            "vrcroommonitor://pair?u=https%3A%2F%2Fvrc-room-monitor.tail0000.ts.net&c=ABCD-EFGH-JKLM-NPQR"
         );
         assert_eq!(link("a b", "é"), "vrcroommonitor://pair?u=a%20b&c=%C3%A9");
     }

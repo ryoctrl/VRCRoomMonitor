@@ -3,7 +3,7 @@
 use crate::state::AppState;
 use tauri::{AppHandle, Manager, Theme, WebviewUrl, WebviewWindowBuilder};
 
-pub const APP_NAME: &str = "VRChat Room Monitor";
+pub const APP_NAME: &str = "VRC Room Monitor";
 pub const MAIN: &str = "main";
 pub const TRAY: &str = "main";
 const LICENSES: &str = "licenses";

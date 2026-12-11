@@ -125,6 +125,11 @@ impl<S: Fn(&Status), Q: Fn()> Worker<S, Q> {
             self.status.installed = api.is_runtime_installed();
             (self.on_status)(&self.status);
         }
+        if self.config.auto_register {
+            // 更新や改名で exe の場所が変わったときに備え、SteamVR に接続する前に登録ファイルの
+            // exe の場所を今の exe に合わせておく。失敗しても接続時の登録で改めて書く
+            let _ = self.prepare_manifest();
+        }
         loop {
             match commands.recv_timeout(POLL_INTERVAL) {
                 Ok(Command::SetAutostart(enabled, reply)) => {

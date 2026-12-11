@@ -1,5 +1,13 @@
 # 更新履歴
 
+## 未公開
+
+- 名前を「VRChat Room Monitor」から「VRC Room Monitor」に変更（VRChat Inc. の公式ツールと誤解されないように）
+  - 配布ファイルは `VRCRoomMonitor-<版>-setup.exe` などに、リポジトリは [ryoctrl/VRCRoomMonitor](https://github.com/ryoctrl/VRCRoomMonitor) に変わります（古い URL は転送されます）
+  - インストーラ版は新しい名前のフォルダに入れ直し、古い版を自動でアンインストールします。設定、ショートカット、タスクバーのピン留めは引き継ぎます
+  - 「スマホから見る」の Tailscale での端末名が「vrc-room-monitor」に変わります
+- 起動時に SteamVR の登録ファイルの exe の場所を書き直すように変更（exe の場所が変わったあと、SteamVR からの自動起動が古い場所を探さないように）
+
 ## 0.3.1
 
 - 「スマホから見る」で端末の登録を解除したとき、iPhone のアプリがすぐに気づくように変更（これまでは気づくまで最大 25 秒かかり、その間にルームの状況が 1 回届くことがありました）

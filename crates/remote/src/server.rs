@@ -30,7 +30,7 @@ use std::time::Duration;
 use tokio::net::TcpListener;
 use tokio::sync::oneshot;
 
-pub const APP_NAME: &str = "VRChat Room Monitor";
+pub const APP_NAME: &str = "VRC Room Monitor";
 /// `GET /api/v1/room?after=` が変化を待つ最大の時間
 pub const LONG_POLL: Duration = Duration::from_secs(25);
 const HEADER_TIMEOUT: Duration = Duration::from_secs(15);
@@ -457,8 +457,8 @@ mod tests {
             "127.0.0.1:50000",
             "localhost:8080",
             "[::1]:80",
-            "vrchat-room-monitor.tail0000.ts.net",
-            "VRChat-Room-Monitor.Tail0000.TS.NET:443",
+            "vrc-room-monitor.tail0000.ts.net",
+            "VRC-Room-Monitor.Tail0000.TS.NET:443",
         ] {
             assert!(is_allowed_host(Some(host)), "{host}");
         }

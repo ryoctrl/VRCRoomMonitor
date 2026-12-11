@@ -1,6 +1,6 @@
 # リモート API（スマホのアプリ向け）
 
-PC の VRChat Room Monitor の状況を、iPhone のアプリから Tailscale 経由で見るための HTTP API。
+PC の VRC Room Monitor の状況を、iPhone のアプリから Tailscale 経由で見るための HTTP API。
 読み取り専用で、PC の設定や SteamVR は操作できない。各エンドポイントの仕様は `spec/v1/` にある。
 
 | Method | Path | 内容 |
@@ -14,20 +14,20 @@ PC の VRChat Room Monitor の状況を、iPhone のアプリから Tailscale �
 
 ```mermaid
 flowchart LR
-    A[iPhone のアプリ] -->|HTTPS（tailnet の中だけ）| B[補助プログラム<br>VRChatRoomMonitor-Tailscale.exe]
+    A[iPhone のアプリ] -->|HTTPS（tailnet の中だけ）| B[補助プログラム<br>VRCRoomMonitor-Tailscale.exe]
     B -->|HTTP| C[アプリ本体の API<br>127.0.0.1 の空きポート]
 ```
 
 - 設定画面「スマホから見る」で有効にしたときだけ動く（既定はオフ。設定 `remoteAccess`）。
 - アプリ本体は **127.0.0.1** の空いているポートだけで待ち受ける。外への公開は、同梱の補助プログラム
-  `VRChatRoomMonitor-Tailscale.exe`（`sidecar/tsnet/`、Go、`tailscale.com/tsnet`）が行う。
-  - 補助プログラムは利用者の tailnet に端末「vrchat-room-monitor」として参加し、tailnet からの HTTPS（443）だけを
+  `VRCRoomMonitor-Tailscale.exe`（`sidecar/tsnet/`、Go、`tailscale.com/tsnet`）が行う。
+  - 補助プログラムは利用者の tailnet に端末「vrc-room-monitor」として参加し、tailnet からの HTTPS（443）だけを
     受けて本体の API へ中継する。インターネットには公開しない（Funnel は使わない）。PC に Tailscale を入れる必要はない。
   - 初回はブラウザでの承認が必要。補助プログラムが承認 URL を報告し、設定画面の「ブラウザで承認」で開く。
     端末の鍵はデータフォルダの `tailscale\` に保存され、次回からは承認なしで参加する。
   - tailnet で MagicDNS と HTTPS 証明書が有効でないと HTTPS を受けられない。その間は設定画面に案内を出す。
   - 証明書は待ち受けの開始直後に取得し、取れてから「接続中」を報告する（最初の接続が証明書の取得を待って失敗しないように）。
-- スマホが使う URL は `https://<端末の MagicDNS 名>`（例: `https://vrchat-room-monitor.<tailnet 名>.ts.net`）。
+- スマホが使う URL は `https://<端末の MagicDNS 名>`（例: `https://vrc-room-monitor.<tailnet 名>.ts.net`）。
 - 補助プログラムと本体は標準入出力の JSON 行でやり取りする（状態の報告、`login` / `logout` の指示）。
   本体が終了して入力が閉じると、補助プログラムも終了する。
 

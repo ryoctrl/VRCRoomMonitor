@@ -179,7 +179,7 @@ fn pairs_and_then_uses_the_token() {
     assert_eq!(ping.status, 200);
     assert_eq!(
         ping.json(),
-        serde_json::json!({ "app": "VRChat Room Monitor", "version": "9.9.9", "device": "iPhone" })
+        serde_json::json!({ "app": "VRC Room Monitor", "version": "9.9.9", "device": "iPhone" })
     );
 }
 
@@ -308,7 +308,7 @@ fn other_hosts_and_paths_are_refused() {
     ];
     assert_eq!(app.request("GET", "/api/v1/ping", &headers, "").status, 421);
     let tailnet = [
-        ("Host", "vrchat-room-monitor.tail0000.ts.net"),
+        ("Host", "vrc-room-monitor.tail0000.ts.net"),
         ("Authorization", auth.as_str()),
         ("Tailscale-User-Login", OWNER),
     ];

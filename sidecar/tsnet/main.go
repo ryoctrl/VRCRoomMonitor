@@ -1,6 +1,6 @@
-// Command VRChatRoomMonitor-Tailscale joins the user's tailnet as its own
+// Command VRCRoomMonitor-Tailscale joins the user's tailnet as its own
 // device (via tsnet, an in-process Tailscale node — no Tailscale install needed
-// on the PC) and forwards HTTPS requests from the tailnet to VRChat Room
+// on the PC) and forwards HTTPS requests from the tailnet to VRC Room
 // Monitor's remote API on 127.0.0.1 (spec/README.md). It is started and stopped
 // by the app (crates/remote/src/sidecar.rs).
 //
@@ -86,7 +86,7 @@ func newProxy(backend *url.URL) *httputil.ReverseProxy {
 			rewriteIdentity(r.Out.Header, login)
 		},
 		ErrorHandler: func(w http.ResponseWriter, _ *http.Request, _ error) {
-			http.Error(w, "VRChat Room Monitor is not reachable", http.StatusBadGateway)
+			http.Error(w, "VRC Room Monitor is not reachable", http.StatusBadGateway)
 		},
 	}
 }
@@ -188,7 +188,7 @@ func (e *emitter) send(m statusMsg) {
 
 func main() {
 	dir := flag.String("dir", "", "state directory (keys); required")
-	hostname := flag.String("hostname", "vrchat-room-monitor", "device name in the tailnet")
+	hostname := flag.String("hostname", "vrc-room-monitor", "device name in the tailnet")
 	// The app listens on a free port it picks at start, so there is no default.
 	backend := flag.String("backend", "", "the app's remote API address (127.0.0.1:<port>); required")
 	flag.Parse()

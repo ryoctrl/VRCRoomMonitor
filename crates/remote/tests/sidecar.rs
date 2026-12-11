@@ -44,7 +44,7 @@ fn stop_quickly(sidecar: Sidecar, limit: Duration) {
 
 #[test]
 fn reports_status_and_forwards_login() {
-    let (sidecar, receiver) = start(FAKE, "vrchat-room-monitor");
+    let (sidecar, receiver) = start(FAKE, "vrc-room-monitor");
     assert_eq!(
         next(&receiver),
         TailscaleStatus::NeedsLogin {
@@ -55,7 +55,7 @@ fn reports_status_and_forwards_login() {
     let running = next(&receiver);
     assert_eq!(
         running.url().as_deref(),
-        Some("https://vrchat-room-monitor.example.ts.net")
+        Some("https://vrc-room-monitor.example.ts.net")
     );
     // 中継先のポートを引数で渡している
     assert_eq!(running.owner(), Some("127.0.0.1:4321"));
@@ -82,7 +82,7 @@ fn restarts_after_the_program_exits() {
 
 #[test]
 fn missing_program_is_reported_and_stops_while_waiting() {
-    let (sidecar, receiver) = start("does-not-exist-vrchat-room-monitor.exe", "x");
+    let (sidecar, receiver) = start("does-not-exist-vrc-room-monitor.exe", "x");
     match next(&receiver) {
         TailscaleStatus::Error { message } => {
             assert!(message.contains("起動できません"), "{message}")

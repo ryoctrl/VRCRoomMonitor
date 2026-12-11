@@ -6,7 +6,7 @@
 $ErrorActionPreference = "Stop"
 $root = Split-Path -Parent $PSScriptRoot
 $dir = Join-Path $root "sidecar/tsnet"
-$out = Join-Path $dir "bin/VRChatRoomMonitor-Tailscale-x86_64-pc-windows-msvc.exe"
+$out = Join-Path $dir "bin/VRCRoomMonitor-Tailscale-x86_64-pc-windows-msvc.exe"
 
 $env:CGO_ENABLED = "0"
 $env:GOOS = "windows"
@@ -16,7 +16,7 @@ try {
     # Windows refuses to overwrite a running exe (the app starts it while "use from the phone" is on).
     if (Test-Path $out) {
         try { Remove-Item $out -ErrorAction Stop }
-        catch { throw "$out is in use. Quit VRChat Room Monitor (or turn off remote access) and run again." }
+        catch { throw "$out is in use. Quit VRC Room Monitor (or turn off remote access) and run again." }
     }
     go build -trimpath "-ldflags=-s -w" -o $out .
     if ($LASTEXITCODE -ne 0) { throw "go build failed" }
