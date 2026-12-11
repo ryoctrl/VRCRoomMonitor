@@ -252,11 +252,7 @@ async fn api(route: &str, request: Request<Incoming>, login: Option<String>, dep
         _ => None,
     };
     let Some(device) = device else {
-        let mut reply = error(StatusCode::UNAUTHORIZED, "unauthorized");
-        reply
-            .headers_mut()
-            .insert(header::WWW_AUTHENTICATE, HeaderValue::from_static("Bearer"));
-        return reply;
+        return unauthorized();
     };
     let method = request.method().clone();
     match route {
@@ -265,7 +261,7 @@ async fn api(route: &str, request: Request<Incoming>, login: Option<String>, dep
             serde_json::json!({ "app": APP_NAME, "version": deps.version, "device": device.name })
                 .to_string(),
         ),
-        "room" if method == Method::GET => room(request.uri().query(), deps).await,
+        "room" if method == Method::GET => room(request.uri().query(), &device.id, deps).await,
         "unpair" if method == Method::POST => {
             if lock(&deps.devices).revoke(&device.id).is_err() {
                 return error(StatusCode::INTERNAL_SERVER_ERROR, "internal error");
@@ -279,7 +275,7 @@ async fn api(route: &str, request: Request<Incoming>, login: Option<String>, dep
     }
 }
 
-async fn room(query: Option<&str>, deps: &Deps) -> Reply {
+async fn room(query: Option<&str>, device_id: &str, deps: &Deps) -> Reply {
     let after = match query_param(query, "after").map(str::parse::<u64>) {
         None => None,
         Some(Ok(after)) => Some(after),
@@ -288,9 +284,35 @@ async fn room(query: Option<&str>, deps: &Deps) -> Reply {
     let mut receiver = deps.room.subscribe();
     let mut current = receiver.borrow_and_update().clone();
     if after == Some(current.revision) {
-        match tokio::time::timeout(deps.long_poll, receiver.changed()).await {
-            Ok(Ok(())) => current = receiver.borrow_and_update().clone(),
-            _ => return no_content(),
+        // 待っている間にこの端末の登録が解除されたら（PC の設定画面からでも）、待ち時間を待たずに 401 を返す。
+        // 受け口を作ってから確かめるので、合言葉を確かめた直後の解除も取りこぼさない
+        let (mut revocations, registered) = {
+            let devices = lock(&deps.devices);
+            (devices.revocations(), devices.contains(device_id))
+        };
+        if !registered {
+            return unauthorized();
+        }
+        let deadline = tokio::time::Instant::now() + deps.long_poll;
+        loop {
+            tokio::select! {
+                changed = receiver.changed() => {
+                    if changed.is_err() {
+                        return no_content();
+                    }
+                    current = receiver.borrow_and_update().clone();
+                    break;
+                }
+                revoked = revocations.changed() => {
+                    if revoked.is_err() {
+                        return no_content();
+                    }
+                    if !lock(&deps.devices).contains(device_id) {
+                        return unauthorized();
+                    }
+                }
+                () = tokio::time::sleep_until(deadline) => return no_content(),
+            }
         }
     }
     json(
@@ -402,6 +424,14 @@ fn json(status: StatusCode, body: String) -> Reply {
 
 fn error(status: StatusCode, message: &str) -> Reply {
     json(status, serde_json::json!({ "error": message }).to_string())
+}
+
+fn unauthorized() -> Reply {
+    let mut reply = error(StatusCode::UNAUTHORIZED, "unauthorized");
+    reply
+        .headers_mut()
+        .insert(header::WWW_AUTHENTICATE, HeaderValue::from_static("Bearer"));
+    reply
 }
 
 fn no_content() -> Reply {

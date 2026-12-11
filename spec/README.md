@@ -43,7 +43,8 @@ flowchart LR
   接続元を Tailscale に問い合わせた結果（WhoIs）のログイン名を入れる。タグ付きの端末（人ではないサーバー）は 401。
 - 合言葉は PC にハッシュ（SHA-256）だけを保存する（データフォルダの `remote-devices.json`）。合言葉を必須にするのは、
   同じ PC 上の他のプログラムが 127.0.0.1 へ直接つないで `Tailscale-User-Login` を偽れるため。
-- 端末の解除は、PC の設定画面か `POST /api/v1/unpair` で行う。
+- 端末の解除は、PC の設定画面か `POST /api/v1/unpair` で行う。解除した端末が変化を待っている要求（`GET /api/v1/room?after=`）は、
+  待ち時間を待たずにすぐ `401` で終わる。
 
 ## 端末の登録（QR）
 
