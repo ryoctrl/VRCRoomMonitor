@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VRC Room Monitor</title>
+<meta name="description" content="VRChat のログを読んで、今いるルームの状況と入退室の記録を表示する非公式のアプリ（Windows 版と iPhone 版）。">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+<nav><a href="./">VRC Room Monitor</a><a href="privacy/">プライバシーポリシー（iPhone 版）</a></nav>
+</header>
+<main>
+<h1>VRC Room Monitor</h1>
+<p>VRChat が PC に書き出すログファイルを読んで、今いるルームの状況と入退室の記録を表示するアプリです。Windows 版と iPhone 版があります。</p>
+<p class="note">VRChat Inc. の公式ツールではなく、同社の承認を受けたものでもありません。</p>
+
+<h2>入手</h2>
+<ul>
+<li>Windows 版: <a href="https://github.com/ryoctrl/VRCRoomMonitor/releases/latest">GitHub の Releases</a> からダウンロードします。使い方は <a href="https://github.com/ryoctrl/VRCRoomMonitor#readme">README</a> にあります。</li>
+<li>iPhone 版: App Store での公開を準備しています。Windows 版の「スマホから見る」につないで使います。</li>
+</ul>
+
+<h2>iPhone 版でできること</h2>
+<ul>
+<li>Windows 版が表示している内容のうち、今いるワールド、ルーム内の人、入退室の記録を iPhone で見られます。</li>
+<li>アプリを開いている間は、最新の状況を受け取って表示を更新します。</li>
+</ul>
+
+<h2>iPhone 版でできないこと</h2>
+<ul>
+<li>アプリを閉じている間は、通知できません。</li>
+<li>通知音や SteamVR との連携など、Windows 版の設定は変えられません。</li>
+<li>Windows 版が無いと使えません。Quest 単体で遊んでいるときは PC にログが出ないため、使えません。</li>
+</ul>
+
+<h2>仕組み</h2>
+<ol>
+<li>Windows 版は、VRChat が PC に書き出すログファイル（<code>output_log_*.txt</code>）を読みます。VRChat 本体には手を加えません。</li>
+<li>Windows 版の「スマホから見る」をオンにすると、利用者の <a href="https://tailscale.com/">Tailscale</a> のネットワーク（自分の端末どうしだけをつなぐ仮想ネットワーク）に PC が加わります。</li>
+<li>iPhone 版は同じ Tailscale のアカウントでログインした iPhone から、PC に HTTPS でルームの状況を問い合わせます。</li>
+</ol>
+<p>どちらのアプリも VRChat のサーバや API とは通信しません。VRChat のアカウントやパスワードを求めることもありません。</p>
+
+<h2>VRChat の利用規約との関係</h2>
+<dl>
+<dt>VRChat の公式のツールですか？</dt>
+<dd>いいえ。個人が開発した非公式のツールで、VRChat Inc. の承認も受けていません。</dd>
+<dt>VRChat の利用規約に反しませんか？</dt>
+<dd>このアプリは、VRChat が PC に書き出すログファイルを読むだけです。VRChat のクライアントの改変、VRChat のサーバへの接続、ほかの利用者への働きかけはしません。ただし、規約をどう解釈するかは VRChat Inc. が決めます。最新の <a href="https://hello.vrchat.com/legal">VRChat の利用規約</a>を確かめたうえで使ってください。</dd>
+</dl>
+
+<h2>通信先</h2>
+<div class="table">
+<table>
+<thead><tr><th>アプリ</th><th>通信先</th><th>内容</th><th>いつ</th></tr></thead>
+<tbody>
+<tr><td>Windows 版</td><td>GitHub</td><td>新しいバージョンの確認とダウンロード</td><td>起動の 15 秒後と、その後 6 時間ごと。「更新を確認」をオフにすると通信しません</td></tr>
+<tr><td>Windows 版</td><td>Tailscale のサーバ</td><td>接続の調整と中継。Tailscale の既定の動作として、接続の記録も送ります</td><td>「スマホから見る」がオンの間</td></tr>
+<tr><td>Windows 版</td><td>登録した iPhone</td><td>ルームの状況と入退室の記録</td><td>iPhone 版から問い合わせがあったとき（Tailscale 経由）</td></tr>
+<tr><td>iPhone 版</td><td>利用者自身の PC</td><td>登録、ルームの状況の問い合わせ、登録の解除</td><td>アプリを開いている間（Tailscale 経由）</td></tr>
+</tbody>
+</table>
+</div>
+<p class="sub">iPhone 版のアプリは Tailscale のサーバと直接は通信しません。Tailscale のサーバと通信するのは、利用者が iPhone に入れた Tailscale のアプリです。</p>
+
+<h2>保存するもの・しないもの</h2>
+<ul>
+<li>Windows 版: 設定、登録した端末の一覧、Tailscale の接続情報を <code>%APPDATA%\com.ryoctrl.vrchatroommonitor</code> に保存します。入退室の記録はメモリの中だけに持ち、ファイルには保存しません。</li>
+<li>iPhone 版: PC の URL と接続用のトークンをキーチェーンに、最後につないだ PC の URL をアプリの設定に保存します。ルームの状況と入退室の記録は保存しません。詳しくは<a href="privacy/">プライバシーポリシー</a>にあります。</li>
+</ul>
+
+<h2>安全のための仕組み</h2>
+<ul>
+<li>PC をインターネットには公開しません。つなげるのは、Tailscale のネットワークの中で、PC のアプリを承認したアカウントの端末だけです。</li>
+<li>iPhone の登録には PC に表示する QR を使います。QR は 5 分間、一度だけ使えます。</li>
+<li>登録した端末ごとにトークンを発行します。Windows 版の「解除」か iPhone 版の「登録を解除」を押すと、その端末はすぐにつなげなくなります。</li>
+<li>iPhone に渡すのは、画面と同じルームの状況と入退室の記録だけです。ログファイルの場所などの PC の情報は渡しません。</li>
+<li>脆弱性を見つけたときは、公開の Issue には書かず、<a href="https://github.com/ryoctrl/VRCRoomMonitor/security/policy">SECURITY.md</a> の方法で知らせてください。</li>
+</ul>
+
+<h2>配信やスクリーンショットに映すとき</h2>
+<p>画面には同じルームにいるほかの人の表示名が出ます。配信やスクリーンショットで公開するときは気をつけてください。Windows 版と iPhone 版のどちらでも、記録の表示を今いるワールドの分だけに絞れます（「現在のワールドのみ」）。</p>
+
+<h2>不具合の報告とお問い合わせ</h2>
+<p><a href="https://github.com/ryoctrl/VRCRoomMonitor/issues">GitHub の Issue</a> に書いてください。VRChat のログファイルは公開の Issue に貼らないでください。ログにはほかの人の表示名などが含まれます。</p>
+
+<h2>保証とライセンス</h2>
+<ul>
+<li>Windows 版: <a href="https://github.com/ryoctrl/VRCRoomMonitor/blob/main/LICENSE">MIT ライセンス</a>で公開しています。ライセンスの条件のとおり、無保証です。</li>
+<li>iPhone 版: App Store の<a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">標準の使用許諾契約</a>に従います。</li>
+</ul>
+
+<h2>商標</h2>
+<p>VRChat は VRChat Inc. の商標です。Tailscale は Tailscale Inc. の商標です。Apple、App Store、iPhone は、米国その他の国や地域で登録された Apple Inc. の商標です。iPhone の商標は、アイホン株式会社のライセンスにもとづき使用されています。</p>
+
+<footer>開発: ryoctrl</footer>
+</main>
+</body>
+</html>

@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>プライバシーポリシー（iPhone 版） | VRC Room Monitor</title>
+<meta name="description" content="VRC Room Monitor の iPhone 版のプライバシーポリシー。">
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<header>
+<nav><a href="../">VRC Room Monitor</a><a href="./">プライバシーポリシー（iPhone 版）</a></nav>
+</header>
+<main>
+<h1>プライバシーポリシー（iPhone 版）</h1>
+<p>このポリシーは iPhone のアプリ「VRC Room Monitor」（以下「このアプリ」）が扱う情報について説明します。このアプリは利用者自身の PC で動く Windows 版の VRC Room Monitor につないで、今いるルームの状況と入退室の記録を表示します。</p>
+
+<h2>開発者</h2>
+<p>ryoctrl（個人）。連絡先はこのページの最後の「お問い合わせ」にあります。</p>
+
+<h2>開発者が受け取る情報</h2>
+<p>ありません。このアプリは開発者のサーバや解析、広告のサービスに情報を送りません。</p>
+<p>ただし、iPhone の設定で「App デベロッパと共有」をオンにしている場合は、クラッシュの記録などを Apple が開発者に提供することがあります。この仕組みは Apple が運営しています（下の「ほかのサービス」）。</p>
+
+<h2>この iPhone の中で扱う情報</h2>
+<div class="table">
+<table>
+<thead><tr><th>情報</th><th>保存する場所</th><th>使い道と消えるとき</th></tr></thead>
+<tbody>
+<tr><td>PC の URL と接続用のトークン</td><td>キーチェーン（この iPhone だけ。バックアップや iCloud には含めません）</td><td>PC につなぐために使います。「登録を解除」すると消えます。</td></tr>
+<tr><td>最後につないだ PC の URL</td><td>アプリの設定</td><td>次に登録するときに、URL の入力を省くために使います。登録を解除しても残り、アプリを削除すると消えます。</td></tr>
+<tr><td>記録の表示の切り替え（「現在のワールドのみ」）</td><td>アプリの設定</td><td>記録の表示を絞るために使います。アプリを削除すると消えます。</td></tr>
+<tr><td>ルームの状況と入退室の記録（ワールド名、ほかの人の表示名など）</td><td>保存しません（メモリの中だけ）</td><td>画面に表示するために使います。アプリを終了すると消えます。</td></tr>
+<tr><td>カメラの映像</td><td>保存しません</td><td>登録用の QR を読み取るためだけに使います。</td></tr>
+</tbody>
+</table>
+</div>
+
+<h2>情報を送る先</h2>
+<p>このアプリが通信するのは、利用者が登録した利用者自身の PC だけです。通信は Tailscale の暗号化された接続と HTTPS で行います。PC に送るのは次の情報です。</p>
+<ul>
+<li>登録のとき: PC に表示された登録コードと、iOS が返すこの端末の名前（例: iPhone）。端末の名前は PC の「登録済みの端末」の一覧に表示されます。</li>
+<li>登録したあと: 接続用のトークン（ルームの状況の問い合わせと、登録の解除のとき）。</li>
+</ul>
+<p>開発者を含め、ほかの第三者には送りません。</p>
+
+<h2>ほかの VRChat の利用者の情報</h2>
+<p>このアプリは PC から受け取ったほかの利用者の表示名などを、画面に表示するためだけに使います。保存も、PC 以外への送信もしません。</p>
+
+<h2>ほかのサービス</h2>
+<p>このアプリを使うには、利用者が自分で iPhone に入れた Tailscale のアプリが要ります。Tailscale のアプリとそのサーバが扱う情報は、<a href="https://tailscale.com/privacy-policy">Tailscale のプライバシーポリシー</a>に従います。App Store からの配信、クラッシュの記録の提供は、<a href="https://www.apple.com/jp/legal/privacy/">Apple のプライバシーポリシー</a>に従います。</p>
+
+<h2>情報の消し方</h2>
+<ul>
+<li>設定のタブの「登録を解除」を押すと、PC の「登録済みの端末」からこの iPhone が消え、この iPhone のキーチェーンからトークンが消えます。</li>
+<li>アプリを削除すると、アプリの設定（最後につないだ PC の URL）が消えます。</li>
+<li>登録を解除しないままアプリを削除した場合、PC の「登録済みの端末」にはこの iPhone が残ります。PC の「解除」で消せます。</li>
+</ul>
+
+<h2>このポリシーの変更</h2>
+<p>このポリシーを変えるときは、このページを更新し、下の日付を改めます。</p>
+
+<h2>お問い合わせ</h2>
+<p><a href="https://github.com/ryoctrl/VRCRoomMonitor/issues">GitHub の Issue</a> に書いてください。</p>
+
+<footer>制定: 2026 年 12 月 12 日</footer>
+</main>
+</body>
+</html>

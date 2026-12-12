@@ -1,0 +1,130 @@
+/* The pages of https://ryoctrl.github.io/VRCRoomMonitor/ (site/, deployed by
+   .github/workflows/pages.yml). Dark follows the app's palette (src/styles.css). */
+:root {
+  color-scheme: light dark;
+  --bg: #ffffff;
+  --panel: #f3f4f6;
+  --border: #d5d8de;
+  --fg: #1d1f24;
+  --sub: #5b616d;
+  --link: #2f5bd3;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #1d1f24;
+    --panel: #262930;
+    --border: #3a3f4b;
+    --fg: #e8e8ea;
+    --sub: #9aa0ab;
+    --link: #7aa2f7;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: system-ui, -apple-system, "Hiragino Sans", "Yu Gothic UI", "Meiryo", sans-serif;
+  line-height: 1.75;
+  -webkit-text-size-adjust: 100%;
+}
+
+main {
+  max-width: 46rem;
+  margin: 0 auto;
+  padding: 2rem 1.25rem 4rem;
+}
+
+header nav {
+  max-width: 46rem;
+  margin: 0 auto;
+  padding: 1rem 1.25rem 0;
+  font-size: 0.9rem;
+}
+
+header nav a + a {
+  margin-left: 1rem;
+}
+
+h1 {
+  font-size: 1.75rem;
+  line-height: 1.3;
+  margin: 0 0 1rem;
+}
+
+h2 {
+  font-size: 1.25rem;
+  margin: 2.5rem 0 0.75rem;
+  padding-bottom: 0.25rem;
+  border-bottom: 1px solid var(--border);
+}
+
+h3 {
+  font-size: 1.05rem;
+  margin: 1.5rem 0 0.5rem;
+}
+
+a {
+  color: var(--link);
+}
+
+.note {
+  padding: 0.75rem 1rem;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+}
+
+.sub {
+  color: var(--sub);
+  font-size: 0.9rem;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+}
+
+.table {
+  overflow-x: auto;
+}
+
+th,
+td {
+  text-align: left;
+  vertical-align: top;
+  padding: 0.5rem 0.6rem;
+  border: 1px solid var(--border);
+}
+
+th {
+  background: var(--panel);
+  white-space: nowrap;
+}
+
+code {
+  font-family: ui-monospace, "SF Mono", Consolas, monospace;
+  font-size: 0.9em;
+  overflow-wrap: anywhere;
+}
+
+dt {
+  font-weight: 600;
+  margin-top: 1rem;
+}
+
+dd {
+  margin: 0.25rem 0 0;
+}
+
+footer {
+  margin-top: 3rem;
+  color: var(--sub);
+  font-size: 0.85rem;
+}
